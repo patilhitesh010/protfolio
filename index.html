@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Portfolio of Patil Hitesh: selected work, skills, experience, and contact details.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Patil Hitesh | Portfolio">
+    <meta property="og:description" content="Selected work, skills, experience, and contact details for Patil Hitesh.">
+    <title>Patil Hitesh | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Devanagari:wght@600&family=Noto+Sans+JP:wght@600&family=Noto+Sans+SC:wght@600&family=Noto+Sans+Arabic:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="portfolio-data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body class="loading">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Preloader -->
+    <div id="preloader" aria-hidden="true">
+      <canvas id="preloader-canvas"></canvas>
+      <div id="preloader-greeting">Hello</div>
+      <div id="percent">0%</div>
+    </div>
+
+    <!-- Custom Aim Cursor -->
+    <div id="aim" aria-hidden="true">
+      <span class="aim-dot aim-dot-1"></span>
+      <span class="aim-dot aim-dot-2"></span>
+      <span class="aim-dot aim-dot-3"></span>
+      <span class="aim-cross aim-cross-h"></span>
+      <span class="aim-cross aim-cross-v"></span>
+    </div>
+
+    <!-- Bioluminescent Swimming Jellyfish Canvas (fixed layer between backgrounds & text) -->
+    <canvas id="sea" aria-hidden="true"></canvas>
+
+    <!-- Fixed Difference-Blend Navigation -->
+    <nav class="site-nav-bar" aria-label="Main">
+      <a class="nav-brand" href="#top" data-name>Patil Hitesh</a>
+      <div class="nav-links">
+        <a href="#work">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <!-- Hero & 3D Projects Flight -->
+    <header class="flight" id="top">
+      <div class="stage3d" id="stage">
+        <canvas id="world" aria-label="Interactive hero wordmark and 3D particle field"></canvas>
+
+        <!-- 3D Perspective Project Cards -->
+        <div id="cards" aria-label="Featured projects"></div>
+
+        <!-- Initial Hero Intro Overlay -->
+        <div class="intro" id="hero-intro">
+          <div class="intro-left">
+            <div class="hi-wrap" aria-live="polite">
+              <span id="hi">Hello</span>
+            </div>
+            <h1 data-tagline>A personal portfolio for projects, skills, experience, and contact.</h1>
+          </div>
+          <div class="intro-right">
+            <span id="hint">Scroll</span>
+          </div>
+        </div>
+
+        <!-- 3D Flight Project HUD -->
+        <div class="hud" id="work" aria-live="polite">
+          <div class="hud-left">
+            <div id="name">Project</div>
+            <p id="sub">Subtitle</p>
+          </div>
+          <div class="hud-right">
+            <span id="counter">1 of 4. Click to open.</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Other Projects Tile (Dark Band) -->
+      <section class="dark" id="index" aria-label="More projects">
+        <div class="wrap">
+          <button class="tile" id="open-more" type="button">
+            <span class="tile-copy">
+              <b>Other projects</b>
+              <span class="small" data-more-subtitle>Explore selected experiments &amp; repositories</span>
+            </span>
+            <span id="pile" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Experience (Light Band) -->
+      <section class="light" id="experience" aria-labelledby="exp-heading">
+        <div class="wrap">
+          <p class="huge" id="exp-heading" data-bio>This portfolio brings together selected work, professional background, and ways to get in touch.</p>
+          <ul class="rows" id="experience-list"></ul>
+        </div>
+      </section>
+
+      <!-- Certificates (Pastel Blue Ringed Band) -->
+      <section class="ringed" id="certificates" aria-labelledby="cert-heading">
+        <div class="tank" id="cert-tank">
+          <canvas id="rings" aria-label="Interactive 3D certificates ring tank"></canvas>
+          <div class="tank-overlay">
+            <h2 id="cert-heading">Certificates</h2>
+            <p class="small">Drag or scroll to swim through credentials</p>
+          </div>
+        </div>
+        <div class="wrap cert-wrap">
+          <ul id="certlist"></ul>
+        </div>
+        <div id="cert-preview" aria-hidden="true">
+          <div class="cert-card">
+            <span class="cert-card-issuer"></span>
+            <strong class="cert-card-title"></strong>
+            <span class="cert-card-meta"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Open Source, Awards, Skills & Education (Light 2x2 Grid) -->
+      <section class="light" id="details" aria-label="Open source, awards, skills, and education">
+        <div class="wrap two">
+          <div class="two-col">
+            <h2>Open source</h2>
+            <ul class="rows" id="opensource-list"></ul>
+          </div>
+          <div class="two-col">
+            <h2>Awards</h2>
+            <ul class="rows" id="awards-list"></ul>
+          </div>
+          <div class="two-col">
+            <h2>Skills</h2>
+            <dl class="spec-list" id="skills-list"></dl>
+          </div>
+          <div class="two-col">
+            <h2>Education</h2>
+            <dl class="spec-list" id="education-list"></dl>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer / Contact (Dark Band) -->
+    <footer class="dark" id="contact">
+      <div class="wrap">
+        <p class="huge" data-contact-headline>Let’s build something sharp together.</p>
+        <a class="mail" data-contact-email href="#">Configure email in portfolio-data.js</a>
+
+        <dl class="who" id="contact-who"></dl>
+
+        <div class="acts">
+          <div class="acts-left" id="footer-links"></div>
+          <a class="btn btn-solid back-top" href="#top">↑ Back to top</a>
+        </div>
+      </div>
+
+      <!-- Edge-to-edge giant wordmark -->
+      <div class="last" aria-hidden="true">
+        <svg viewBox="0 0 1000 245" preserveAspectRatio="xMidYMax meet" class="wordmark-svg">
+          <text x="500" y="195" text-anchor="middle" id="footer-wordmark-text">Hitesh</text>
+        </svg>
+      </div>
+    </footer>
+
+    <!-- Slide-in Project Case Study Dialog -->
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <button class="close" type="button" id="dialog-close">Close</button>
+      </div>
+      <div class="dialog-body">
+        <div class="txt">
+          <h2 id="dialog-title"></h2>
+          <p class="dialog-sub" id="dialog-sub"></p>
+          <div class="dialog-metric" id="dialog-metric" hidden>
+            <span class="big" id="dialog-metric-val"></span>
+            <span class="small" id="dialog-metric-label"></span>
+          </div>
+          <div class="dialog-media" id="dialog-media"></div>
+          <div class="dialog-sections" id="dialog-sections"></div>
+          <div class="dialog-stack" id="dialog-stack"></div>
+          <div class="dialog-links" id="dialog-links"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Broad "Other Projects" Archive Dialog -->
+    <dialog class="project-dialog broad" id="more-dialog" aria-labelledby="more-dialog-title">
+      <div class="dialog-head">
+        <button class="close" type="button" id="more-dialog-close">Close</button>
+      </div>
+      <div class="dialog-body">
+        <h2 id="more-dialog-title">Other projects</h2>
+        <p class="small dialog-sub" id="more-dialog-sub">Additional experiments, tools, and repositories.</p>
+        <div id="more"></div>
+        <div class="dialog-links" id="more-github-wrap"></div>
+      </div>
+    </dialog>
+  </body>
+</html>
